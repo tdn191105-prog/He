@@ -806,7 +806,41 @@ const DS={
     {id:603,name:'Коммуналка',amt:3000,day:25,paid:[]},
     {id:604,name:'Интернет',amt:1000,day:25,paid:[]}
   ],
-  finPlans:[]
+  finPlans:[],
+  fpScenarios:[
+    {id:9000,name:'Сценарий 1',comment:'',rows:[
+      {id:9001,type:'inc',name:'LD Latte',amt:60000,note:'Оклад'},
+      {id:9002,type:'inc',name:'Паша',amt:34000,note:''},
+      {id:9003,type:'inc',name:'LD latte',amt:40000,note:'KPI'},
+      {id:9004,type:'exp',name:'Квартира',amt:34000,note:'20'},
+      {id:9005,type:'exp',name:'Платеж Тиньк',amt:4000,note:'1'},
+      {id:9006,type:'exp',name:'Телефон',amt:300,note:'25'},
+      {id:9007,type:'exp',name:'T pro',amt:300,note:'27'},
+      {id:9008,type:'exp',name:'Платеж Сбер',amt:3000,note:'1'},
+      {id:9009,type:'exp',name:'Зал',amt:3600,note:'15'},
+      {id:9010,type:'exp',name:'Компы',amt:4000,note:'7*1500'},
+      {id:9011,type:'exp',name:'Свидания',amt:14000,note:'Рестики и с'},
+      {id:9012,type:'exp',name:'Логистика',amt:8000,note:''},
+      {id:9013,type:'exp',name:'Прочее',amt:10000,note:''},
+      {id:9014,type:'exp',name:'Еда',amt:20000,note:''},
+      {id:9015,type:'exp',name:'А деньги',amt:13000,note:''},
+      {id:9016,type:'exp',name:'На отдых отложить',amt:20000,note:''}
+    ]},
+    {id:9020,name:'Июль',comment:'',rows:[
+      {id:9021,type:'inc',name:'Сейчас',amt:5400,note:'15'},
+      {id:9022,type:'inc',name:'Кпи LD',amt:21200,note:'15'},
+      {id:9023,type:'inc',name:'Кпи Озон',amt:5000,note:'15'},
+      {id:9024,type:'inc',name:'Оклад LD',amt:21200,note:'15'},
+      {id:9025,type:'inc',name:'Оклад Озон',amt:15000,note:'15'},
+      {id:9026,type:'inc',name:'MDT',amt:21000,note:''},
+      {id:9027,type:'inc',name:'Оклад LD',amt:21200,note:'25'},
+      {id:9028,type:'exp',name:'На отдых',amt:15000,note:'До 20'},
+      {id:9029,type:'exp',name:'Квартира',amt:30000,note:'До 20'},
+      {id:9030,type:'exp',name:'Юбилей',amt:3000,note:'18'},
+      {id:9031,type:'exp',name:'На отдых',amt:21000,note:''}
+    ]}
+  ],
+  fpActive:1
 };
 
 // New key = fresh start with updated data, old data ignored
@@ -1368,8 +1402,8 @@ function render(){updateHdrNums();updateLevel();updateMode();if(currentSec==='mi
 // scenarios: [{id, name, rows:[{id,type:'inc'|'exp',name,amt,note}], comment}]
 function fpEnsure(){
   if(!st.fpScenarios||!st.fpScenarios.length){
-    st.fpScenarios=[{id:st.nextId++,name:'Сценарий 1',rows:[],comment:''}];
-    st.fpActive=0;save();
+    st.fpScenarios=(DS.fpScenarios&&DS.fpScenarios.length)?JSON.parse(JSON.stringify(DS.fpScenarios)):[{id:st.nextId++,name:'Сценарий 1',rows:[],comment:''}];
+    st.fpActive=DS.fpActive||0;save();
   }
   if(st.fpActive===undefined||st.fpActive>=st.fpScenarios.length)st.fpActive=0;
 }
